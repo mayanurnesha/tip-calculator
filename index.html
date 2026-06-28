@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator Prototype</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f4f4f9; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Tip Calculator</h2>
+    <input type="number" id="bill" placeholder="Bill Amount ($)">
+    <button onclick="calculateTip()">Calculate 15% Tip</button>
+    <h3 id="result">Total: $0.00</h3>
+</div>
+
+<script>
+    function calculateTip() {
+        const bill = parseFloat(document.getElementById('bill').value);
+        if (isNaN(bill) || bill <= 0) {
+            alert("Please enter a valid amount");
+            return;
+        }
+        const total = bill * 1.15;
+        document.getElementById('result').innerText = `Total (with Tip): $${total.toFixed(2)}`;
+    }
+</script>
+
+</body>
+</html>
